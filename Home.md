@@ -28,6 +28,22 @@ The frames and contours are then fed into detection events (implemented with ins
 * on at least N sequential frames
 * and the time since last triggered event of same time is >= T
 
+The tracker leverages CV2 for camera interaction and most image processing tasks.
+
+### Handler functions
+
+A handler function is any user-defined function that matches the signature:
+
+    def my_handler_fun(contours, images):
+        # Do something with metadata and motion frames
+
+The passed variables include:
+
+* contours - a list of region contour objects (themselves lists of points) bounding all detected motion regions
+* images - a 3-tuple consisting of the previous frame, current frame, and difference image at the time the event was triggered
+
+
+
 ## ToDo
 
 Here is a list of planned enhancements:
