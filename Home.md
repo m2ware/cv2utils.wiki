@@ -4,20 +4,38 @@
 
 cv2utils is a collection of tools for implementing motion tracking and image recognition using opencv2 and python.  The primary component is the Tracker class, which monitors a continuous video stream looking for configurable motion detection events which will then trigger user-defined handler functions.  The motion events pass frames and detection metadata to the handlers to enable them to respond accordingly.
 
-In addition, there are a number of other utilities and pre-defined handlers for doing things like printing out detection metadata, logging events, saving images with motion detection contours identified, and more.  In the examples folder there is an implementation that identifies motion and steers a pan/tilt servo to aim at the moving object.  
+In addition, there are a number of utilities and pre-defined handlers for doing things like printing out detection metadata, logging events, saving images with motion detection contours identified, and more.  In the examples folder there is a working reference implementation that identifies motion and steers a pan/tilt servo to aim at the moving object.  
 
-The tools were designed for Raspberry pi robotics projects, but should work equally well with any opencv2 / python setup.
+The tools were designed for Raspberry pi robotics projects, but should work equally well with any opencv2 / python setup.  It works with both USB cameras and with the Raspberry Pi camera.  
 
-## Pre-requisites
+## Pre-requisites and setup
 
 You must have python and opencv2 installed.  Installation of opencv on the raspberry pi can be somewhat involved, but this site has excellent guides getting up and running:
 
 [PyImageSearch](http://www.pyimagesearch.com/2015/07/27/installing-opencv-3-0-for-both-python-2-7-and-python-3-on-your-raspberry-pi-2/)
 
-My setup uses python3 (v. 3.4.2) and OpenCV (v. 3.1.0).  I have not validated proper function against other versions at this time.
+My setup uses python3 (v. 3.4.2) and OpenCV (v. 3.1.0).  I have not validated proper function against other versions at this time.  Using a Raspberry Pi 3, I have been running at 20-24fps (which can drop down to ~15fps when many motion detection events are being triggered).
+
+## How it works
+
+The Tracker class monitors a video stream from a camera and looks for motion.  When motion is detected, user-defined event handlers will be triggered if certain criteria are met.  
+
+The motion detection algorithm uses frame differencing on all sequential frames read by the camera.  Some morphological filtering (dilation and erosion) is done to eliminate spurious events and to "plug holes" in larger motion regions.  Frame deltas are then thresholded, and contours are generated from all detected motion. 
+
+The frames and contours are then fed into detection events (implemented with instances of the Event class).  Users can add any number of detection events with differing detection criteria and handler functions.  An event triggers when the following (user-defined) criteria are met:
+
+* At least one motion contour of sufficient area A is identified
+* on at least N sequential frames
+* and the time since last triggered event of same time is >= T
 
 ## ToDo
 
 Here is a list of planned enhancements:
 
 * More customizable detection logic
+* Integrate Python logging capabilities
+* Add logging options with event detection metadata to the Event class
+* Add image/face recognition functionality
+* Add video capture functionality for triggered events
+* Add threading to enable higher frame rates and to reduce drop in frame rate when 
+* More flexible control over detection algorithm including dilation, erosion, and thresholding behavior
