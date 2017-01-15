@@ -42,8 +42,6 @@ The passed variables include:
 * contours - a list of region contour objects (themselves lists of points) bounding all detected motion regions
 * images - a 3-tuple consisting of the previous frame, current frame, and difference image at the time the event was triggered
 
-
-
 ## ToDo
 
 Here is a list of planned enhancements:
