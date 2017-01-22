@@ -44,12 +44,16 @@ The passed variables include:
 * contours - a list of region contour objects (themselves lists of points) bounding all detected motion regions
 * images - a 3-tuple consisting of the previous frame, current frame, and difference image at the time the event was triggered
 
+### Event Logging
+
+The Tracker uses the Python logging framework to alert to console and file output 
+
 ## ToDo
 
 Here is a list of planned enhancements:
 
+* Add event names for better logging visibility when using multi-event detection
 * More customizable detection logic - generalize detection framework
-* Integrate Python logging capabilities
 * Add logging options with event detection metadata to the Event class
 * Add image/face recognition functionality
 * Add video capture functionality for triggered events
