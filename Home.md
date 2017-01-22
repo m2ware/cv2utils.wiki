@@ -1,5 +1,7 @@
 # cv2utils
 
+Motion detection and image recognition utilities for robots.  Built on OpenCV.
+
 ## What is cv2utils?
 
 cv2utils is a collection of tools for implementing motion tracking and image recognition using opencv2 and python.  The primary component is the Tracker class, which monitors a continuous video stream looking for configurable motion detection events which will then trigger user-defined handler functions.  The motion events pass frames and detection metadata to the handlers to enable them to respond accordingly.
@@ -14,7 +16,7 @@ You must have python and opencv2 installed.  Installation of opencv on the raspb
 
 [PyImageSearch](http://www.pyimagesearch.com/2015/07/27/installing-opencv-3-0-for-both-python-2-7-and-python-3-on-your-raspberry-pi-2/)
 
-My setup uses python3 (v. 3.4.2) and OpenCV (v. 3.1.0).  I have not validated proper function against other versions at this time.  Using a Raspberry Pi 3, I have been running at 20-24fps (which can drop down to ~15fps when many motion detection events are being triggered).
+My setup uses python3 (v. 3.4.2) and OpenCV (v. 3.1.0).  I have not validated proper function against other versions at this time.  Using a Raspberry Pi 3, I have been running at 18-24fps (which can drop down to 12-15fps when many motion detection events are being triggered, depending on handling logic).
 
 ## How it works
 
@@ -46,10 +48,10 @@ The passed variables include:
 
 Here is a list of planned enhancements:
 
-* More customizable detection logic
+* More customizable detection logic - generalize detection framework
 * Integrate Python logging capabilities
 * Add logging options with event detection metadata to the Event class
 * Add image/face recognition functionality
 * Add video capture functionality for triggered events
-* Add threading to enable higher frame rates and to reduce drop in frame rate when 
+* Add threading to enable higher frame rates and to reduce drop in frame rate under heavy detection load 
 * More flexible control over detection algorithm including dilation, erosion, and thresholding behavior
