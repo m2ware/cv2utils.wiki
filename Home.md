@@ -36,17 +36,20 @@ The tracker leverages CV2 for camera interaction and most image processing tasks
 
 A handler function is any user-defined function that matches the signature:
 
-    def my_handler_fun(contours, images):
+    def my_handler_fun(contours, images, state):
         # Do something with metadata and motion frames
 
 The passed variables include:
 
 * contours - a list of region contour objects (themselves lists of points) bounding all detected motion regions
 * images - a 3-tuple consisting of the previous frame, current frame, and difference image at the time the event was triggered
+* state - any user-defined structure for handling state information needed across detection events.  Detection events need to be initialized with initial state upon creation - they will pass the state object into handlers whenever detection events are triggered.  Use of state data is optional and handler-dependent.
+
+The included example in mtrack2.py uses state to store servo motor positions, which are updated on detection events to steer the camera toward motion regions.  
 
 ### Event Logging
 
-The Tracker uses the Python logging framework to alert to console and file output 
+The Tracker uses the Python logging framework to alert to console and file output.  Logged detection events are automatically time-stamped.  Customized handler functions can tie into the Tracker's logging framework to publish event detection metadata (number detection regions, detection centroids, name of files written, etc.) 
 
 ## ToDo
 
