@@ -55,10 +55,10 @@ The Tracker uses the Python logging framework to alert to console and file outpu
 
 Here is a list of planned enhancements:
 
-* Add event names for better logging visibility when using multi-event detection
-* More customizable detection logic - generalize detection framework
-* Add logging options with event detection metadata to the Event class
+* Add event names for better logging visibility when using multi-event detection [In progress]
+* More customizable detection logic - generalize detection framework [In progress]
+* Add logging options with event detection metadata to the Event class [In progress]
 * Add image/face recognition functionality
 * Add video capture functionality for triggered events
 * Add threading to enable higher frame rates and to reduce drop in frame rate under heavy detection load 
-* More flexible control over detection algorithm including dilation, erosion, and thresholding behavior
+* More flexible control over detection algorithm including dilation, erosion, and thresholding behavior [In progress]
